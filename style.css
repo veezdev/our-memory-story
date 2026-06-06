@@ -1,4 +1,5 @@
 :root {
+  --bg-polaroid: #fbcffb;
   --bg-deep: #0f0a1a;
   --bg-purple: #1b0f2e;
   --primary-pink: #f472b6;
@@ -431,7 +432,7 @@ body {
 }
 
 .polaroid {
-  background: white;
+  background: var(--bg-polaroid);
   padding: 15px 15px 50px 15px;
   width: 260px;
   transform: rotate(-2deg);
