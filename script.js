@@ -1,7 +1,13 @@
 const welcomeTexts = [
   { main: "Website Kenangan", sub: "Tempat menyimpan cerita kita." },
-  { main: "Untuk Kenangan Indah", sub: "Semua momen spesial tersimpan di sini." },
-  { main: "Untuk Aku dan Kamu", sub: "Terima kasih sudah menjadi bagian dari hidupku." }
+  {
+    main: "Untuk Kenangan Indah",
+    sub: "Semua momen spesial tersimpan di sini.",
+  },
+  {
+    main: "Untuk Aku dan Kamu",
+    sub: "Terima kasih sudah menjadi bagian dari hidupku.",
+  },
 ];
 
 let textIndex = 0;
@@ -15,9 +21,18 @@ const playerContainer = document.querySelector(".music-floater");
 let currentPlayingKey = null;
 
 const songs = {
-  perfect: { url: "myAudio/lagu-perfect.mp3", title: "Perfect - Ed Sheeran" },
-  thousand: { url: "myAudio/lagu-thousand.mp3", title: "A Thousand Years" },
-  allofme: { url: "myAudio/lagu-allofme.mp3", title: "All of Me - John Legend" }
+  kota: {
+    url: "myAudio/lagu-kotainitaksamatanpamu.mp3",
+    title: "Kota Ini Tak Akan Sama Tanpamu - Nadhif Basalamah",
+  },
+  waktu: {
+    url: "myAudio/lagu-terbuangdalamwaktu.mp3",
+    title: "Terbuang dalam Waktu - Barasuara",
+  },
+  blue: {
+    url: "myAudio/lagu-blue.mp3",
+    title: "Blue - Yunkai",
+  },
 };
 
 function changeText() {
@@ -47,27 +62,31 @@ function enterWebsite() {
     welcome.style.display = "none";
     main.classList.add("show-content");
     audio.volume = 0.5;
-    audio.play().catch(error => {
+    audio.play().catch((error) => {
       console.log("Autoplay blocked:", error);
     });
   }, 800);
 }
 
-const startDate = new Date("2023-02-14T00:00:00").getTime();
+const startDate = new Date("2018-02-26T00:00:00").getTime();
 
 function updateTimer() {
   const now = new Date().getTime();
   const distance = now - startDate;
 
   const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+  );
   const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
   document.getElementById("days").innerText = days < 10 ? "0" + days : days;
   document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
-  document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-  document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+  document.getElementById("minutes").innerText =
+    minutes < 10 ? "0" + minutes : minutes;
+  document.getElementById("seconds").innerText =
+    seconds < 10 ? "0" + seconds : seconds;
 }
 setInterval(updateTimer, 1000);
 
@@ -113,7 +132,7 @@ function playSong(key) {
     updateListIcon(key, true);
 
     const activeTrack = document.getElementById(`track-${key}`);
-    if (activeTrack) activeTrack.classList.add('playing');
+    if (activeTrack) activeTrack.classList.add("playing");
   }
 }
 
@@ -138,23 +157,23 @@ function toggleMusic() {
 function updateListIcon(key, isPlaying) {
   const trackItem = document.getElementById(`track-${key}`);
   if (trackItem) {
-    const icon = trackItem.querySelector('.track-icon i');
+    const icon = trackItem.querySelector(".track-icon i");
     if (isPlaying) {
-      icon.classList.remove('fa-play');
-      icon.classList.add('fa-pause');
+      icon.classList.remove("fa-play");
+      icon.classList.add("fa-pause");
     } else {
-      icon.classList.remove('fa-pause');
-      icon.classList.add('fa-play');
+      icon.classList.remove("fa-pause");
+      icon.classList.add("fa-play");
     }
   }
 }
 
 function resetAllListIcons() {
-  document.querySelectorAll('.track-item').forEach(item => {
-    item.classList.remove('playing');
-    const icon = item.querySelector('.track-icon i');
-    icon.classList.remove('fa-pause');
-    icon.classList.add('fa-play');
+  document.querySelectorAll(".track-item").forEach((item) => {
+    item.classList.remove("playing");
+    const icon = item.querySelector(".track-icon i");
+    icon.classList.remove("fa-pause");
+    icon.classList.add("fa-play");
   });
 }
 
@@ -186,15 +205,15 @@ function createHeartShower() {
     heart.style.color = randomColor;
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
-    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
     heart.style.animationDelay = Math.random() + "s";
 
     container.appendChild(heart);
 
     setTimeout(() => {
       heart.remove();
-    }, 6000);
+    }, 8000);
   }
 
   if (navigator.vibrate) {
@@ -203,5 +222,5 @@ function createHeartShower() {
 }
 
 function scrollToSection(id) {
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
 }
